@@ -1,0 +1,1027 @@
+{
+  "id": "the-finals",
+  "name": "THE FINALS",
+  "season": "S12",
+  "roles": [
+    {
+      "id": "support",
+      "name": {
+        "tr": "Destek / Heal",
+        "en": "Support / Heal"
+      }
+    },
+    {
+      "id": "frontline",
+      "name": {
+        "tr": "Ön hat",
+        "en": "Frontline"
+      }
+    },
+    {
+      "id": "flanker",
+      "name": {
+        "tr": "Suikastçı / Kanat",
+        "en": "Flanker / Assassin"
+      }
+    },
+    {
+      "id": "sniper",
+      "name": {
+        "tr": "Uzun menzil",
+        "en": "Long range"
+      }
+    }
+  ],
+  "slots": [
+    {
+      "id": "weapon",
+      "name": {
+        "tr": "Silah",
+        "en": "Weapon"
+      },
+      "count": 1
+    },
+    {
+      "id": "specialization",
+      "name": {
+        "tr": "Specialization",
+        "en": "Specialization"
+      },
+      "count": 1
+    },
+    {
+      "id": "gadget",
+      "name": {
+        "tr": "Gadget",
+        "en": "Gadgets"
+      },
+      "count": 3
+    }
+  ],
+  "classes": [
+    {
+      "id": "light",
+      "name": "Light",
+      "items": {
+        "weapon": [
+          {
+            "id": "93r",
+            "name": "93R",
+            "roles": [
+              "flanker"
+            ]
+          },
+          {
+            "id": "arn-220",
+            "name": "ARN-220",
+            "roles": [
+              "flanker"
+            ]
+          },
+          {
+            "id": "dagger",
+            "name": "Dagger",
+            "roles": [
+              "flanker"
+            ]
+          },
+          {
+            "id": "lh1",
+            "name": "LH1",
+            "roles": [
+              "sniper"
+            ]
+          },
+          {
+            "id": "m11",
+            "name": "M11",
+            "roles": [
+              "flanker"
+            ]
+          },
+          {
+            "id": "m26-matter",
+            "name": "M26 Matter",
+            "roles": [
+              "flanker"
+            ]
+          },
+          {
+            "id": "recurve-bow",
+            "name": "Recurve Bow",
+            "roles": [
+              "sniper"
+            ]
+          },
+          {
+            "id": "sh1900",
+            "name": "SH1900",
+            "roles": [
+              "flanker"
+            ]
+          },
+          {
+            "id": "sr-84",
+            "name": "SR-84",
+            "roles": [
+              "sniper"
+            ]
+          },
+          {
+            "id": "sword",
+            "name": "Sword",
+            "roles": [
+              "flanker"
+            ]
+          },
+          {
+            "id": "throwing-knives",
+            "name": "Throwing Knives",
+            "roles": [
+              "flanker"
+            ]
+          },
+          {
+            "id": "v9s",
+            "name": "V9S",
+            "roles": [
+              "flanker"
+            ]
+          },
+          {
+            "id": "xp-54",
+            "name": "XP-54",
+            "roles": [
+              "flanker"
+            ]
+          }
+        ],
+        "specialization": [
+          {
+            "id": "cloaking-device",
+            "name": "Cloaking Device",
+            "roles": [
+              "flanker"
+            ]
+          },
+          {
+            "id": "evasive-dash",
+            "name": "Evasive Dash",
+            "roles": [
+              "flanker"
+            ]
+          },
+          {
+            "id": "grappling-hook",
+            "name": "Grappling Hook",
+            "roles": [
+              "flanker",
+              "sniper"
+            ]
+          },
+          {
+            "id": "true-sight",
+            "name": "True Sight",
+            "roles": [
+              "sniper",
+              "flanker"
+            ]
+          }
+        ],
+        "gadget": [
+          {
+            "id": "breach-charge",
+            "name": "Breach Charge",
+            "roles": [
+              "flanker"
+            ]
+          },
+          {
+            "id": "gateway",
+            "name": "Gateway",
+            "roles": [
+              "flanker"
+            ]
+          },
+          {
+            "id": "glitch-grenade",
+            "name": "Glitch Grenade",
+            "roles": [
+              "flanker"
+            ]
+          },
+          {
+            "id": "gravity-vortex",
+            "name": "Gravity Vortex",
+            "roles": [
+              "frontline"
+            ]
+          },
+          {
+            "id": "h-plus-infuser",
+            "name": "H+ Infuser",
+            "roles": [
+              "support"
+            ]
+          },
+          {
+            "id": "mimic-device",
+            "name": "Mimic Device",
+            "roles": [
+              "flanker"
+            ]
+          },
+          {
+            "id": "nullifier",
+            "name": "Nullifier",
+            "roles": [
+              "flanker"
+            ]
+          },
+          {
+            "id": "thermal-bore",
+            "name": "Thermal Bore",
+            "roles": [
+              "sniper"
+            ]
+          },
+          {
+            "id": "tracking-dart",
+            "name": "Tracking Dart",
+            "roles": [
+              "sniper"
+            ]
+          },
+          {
+            "id": "translocator",
+            "name": "Translocator",
+            "roles": [
+              "flanker"
+            ]
+          },
+          {
+            "id": "vanishing-bomb",
+            "name": "Vanishing Bomb",
+            "roles": [
+              "flanker"
+            ]
+          },
+          {
+            "id": "sonar-grenade",
+            "name": "Sonar Grenade",
+            "roles": [
+              "sniper"
+            ]
+          },
+          {
+            "id": "frag-grenade",
+            "name": "Frag Grenade",
+            "roles": [
+              "frontline"
+            ]
+          },
+          {
+            "id": "goo-grenade",
+            "name": "Goo Grenade",
+            "roles": [
+              "support"
+            ]
+          },
+          {
+            "id": "pyro-grenade",
+            "name": "Pyro Grenade",
+            "roles": [
+              "frontline"
+            ]
+          },
+          {
+            "id": "smoke-grenade",
+            "name": "Smoke Grenade",
+            "roles": [
+              "support"
+            ]
+          },
+          {
+            "id": "flashbang",
+            "name": "Flashbang",
+            "roles": [
+              "flanker"
+            ]
+          },
+          {
+            "id": "gas-grenade",
+            "name": "Gas Grenade",
+            "roles": [
+              "frontline"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "medium",
+      "name": "Medium",
+      "items": {
+        "weapon": [
+          {
+            "id": "akm",
+            "name": "AKM",
+            "roles": [
+              "frontline"
+            ]
+          },
+          {
+            "id": "cb-01-repeater",
+            "name": "CB-01 Repeater",
+            "roles": [
+              "sniper"
+            ]
+          },
+          {
+            "id": "cerberus-12ga",
+            "name": "Cerberus 12GA",
+            "roles": [
+              "frontline"
+            ]
+          },
+          {
+            "id": "chimera-xb",
+            "name": "Chimera-XB",
+            "roles": [
+              "sniper"
+            ]
+          },
+          {
+            "id": "cl-40",
+            "name": "CL-40",
+            "roles": [
+              "frontline"
+            ]
+          },
+          {
+            "id": "dual-blades",
+            "name": "Dual Blades",
+            "roles": [
+              "flanker"
+            ]
+          },
+          {
+            "id": "famas",
+            "name": "FAMAS",
+            "roles": [
+              "frontline"
+            ]
+          },
+          {
+            "id": "fcar",
+            "name": "FCAR",
+            "roles": [
+              "frontline"
+            ]
+          },
+          {
+            "id": "model-1887",
+            "name": "Model 1887",
+            "roles": [
+              "frontline"
+            ]
+          },
+          {
+            "id": "p90",
+            "name": "P90",
+            "roles": [
+              "flanker"
+            ]
+          },
+          {
+            "id": "pike-556",
+            "name": "Pike-556",
+            "roles": [
+              "sniper"
+            ]
+          },
+          {
+            "id": "r-357",
+            "name": "R.357",
+            "roles": [
+              "sniper"
+            ]
+          },
+          {
+            "id": "riot-shield",
+            "name": "Riot Shield",
+            "roles": [
+              "frontline"
+            ]
+          }
+        ],
+        "specialization": [
+          {
+            "id": "dematerializer",
+            "name": "Dematerializer",
+            "roles": [
+              "flanker"
+            ]
+          },
+          {
+            "id": "guardian-turret",
+            "name": "Guardian Turret",
+            "roles": [
+              "frontline",
+              "support"
+            ]
+          },
+          {
+            "id": "healing-beam",
+            "name": "Healing Beam",
+            "roles": [
+              "support"
+            ]
+          },
+          {
+            "id": "shockwave",
+            "name": "Shockwave",
+            "roles": [
+              "frontline"
+            ]
+          }
+        ],
+        "gadget": [
+          {
+            "id": "aps-turret",
+            "name": "APS Turret",
+            "roles": [
+              "support"
+            ]
+          },
+          {
+            "id": "breach-drill",
+            "name": "Breach Drill",
+            "roles": [
+              "frontline"
+            ]
+          },
+          {
+            "id": "data-reshaper",
+            "name": "Data Reshaper",
+            "roles": [
+              "support"
+            ]
+          },
+          {
+            "id": "defibrillator",
+            "name": "Defibrillator",
+            "roles": [
+              "support"
+            ]
+          },
+          {
+            "id": "explosive-mine",
+            "name": "Explosive Mine",
+            "roles": [
+              "frontline"
+            ]
+          },
+          {
+            "id": "gas-mine",
+            "name": "Gas Mine",
+            "roles": [
+              "frontline"
+            ]
+          },
+          {
+            "id": "glitch-trap",
+            "name": "Glitch Trap",
+            "roles": [
+              "support"
+            ]
+          },
+          {
+            "id": "hover-pad",
+            "name": "Hover Pad",
+            "roles": [
+              "sniper"
+            ]
+          },
+          {
+            "id": "jump-pad",
+            "name": "Jump Pad",
+            "roles": [
+              "support"
+            ]
+          },
+          {
+            "id": "zipline",
+            "name": "Zipline",
+            "roles": [
+              "support"
+            ]
+          },
+          {
+            "id": "sonar-grenade",
+            "name": "Sonar Grenade",
+            "roles": [
+              "sniper"
+            ]
+          },
+          {
+            "id": "proximity-sensor",
+            "name": "Proximity Sensor",
+            "roles": [
+              "sniper"
+            ]
+          },
+          {
+            "id": "frag-grenade",
+            "name": "Frag Grenade",
+            "roles": [
+              "frontline"
+            ]
+          },
+          {
+            "id": "goo-grenade",
+            "name": "Goo Grenade",
+            "roles": [
+              "support"
+            ]
+          },
+          {
+            "id": "pyro-grenade",
+            "name": "Pyro Grenade",
+            "roles": [
+              "frontline"
+            ]
+          },
+          {
+            "id": "smoke-grenade",
+            "name": "Smoke Grenade",
+            "roles": [
+              "support"
+            ]
+          },
+          {
+            "id": "flashbang",
+            "name": "Flashbang",
+            "roles": [
+              "flanker"
+            ]
+          },
+          {
+            "id": "gas-grenade",
+            "name": "Gas Grenade",
+            "roles": [
+              "frontline"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "heavy",
+      "name": "Heavy",
+      "items": {
+        "weapon": [
+          {
+            "id": "50-akimbo",
+            "name": ".50 Akimbo",
+            "roles": [
+              "frontline"
+            ]
+          },
+          {
+            "id": "bfr-titan",
+            "name": "BFR Titan",
+            "roles": [
+              "sniper"
+            ]
+          },
+          {
+            "id": "flamethrower",
+            "name": "Flamethrower",
+            "roles": [
+              "frontline"
+            ]
+          },
+          {
+            "id": "ks-23",
+            "name": "KS-23",
+            "roles": [
+              "frontline"
+            ]
+          },
+          {
+            "id": "lewis-gun",
+            "name": "Lewis Gun",
+            "roles": [
+              "frontline"
+            ]
+          },
+          {
+            "id": "m134-minigun",
+            "name": "M134 Minigun",
+            "roles": [
+              "frontline"
+            ]
+          },
+          {
+            "id": "m60",
+            "name": "M60",
+            "roles": [
+              "frontline"
+            ]
+          },
+          {
+            "id": "mgl32",
+            "name": "MGL32",
+            "roles": [
+              "frontline"
+            ]
+          },
+          {
+            "id": "sa1216",
+            "name": "SA1216",
+            "roles": [
+              "frontline"
+            ]
+          },
+          {
+            "id": "shak-50",
+            "name": "ShAK-50",
+            "roles": [
+              "sniper"
+            ]
+          },
+          {
+            "id": "sledgehammer",
+            "name": "Sledgehammer",
+            "roles": [
+              "frontline"
+            ]
+          },
+          {
+            "id": "spear",
+            "name": "Spear",
+            "roles": [
+              "frontline"
+            ]
+          }
+        ],
+        "specialization": [
+          {
+            "id": "charge-n-slam",
+            "name": "Charge 'N' Slam",
+            "roles": [
+              "frontline"
+            ]
+          },
+          {
+            "id": "goo-gun",
+            "name": "Goo Gun",
+            "roles": [
+              "support"
+            ]
+          },
+          {
+            "id": "mesh-shield",
+            "name": "Mesh Shield",
+            "roles": [
+              "frontline",
+              "support"
+            ]
+          },
+          {
+            "id": "winch-claw",
+            "name": "Winch Claw",
+            "roles": [
+              "flanker"
+            ]
+          }
+        ],
+        "gadget": [
+          {
+            "id": "anti-gravity-cube",
+            "name": "Anti-Gravity Cube",
+            "roles": [
+              "support"
+            ]
+          },
+          {
+            "id": "barricade",
+            "name": "Barricade",
+            "roles": [
+              "support"
+            ]
+          },
+          {
+            "id": "c4",
+            "name": "C4",
+            "roles": [
+              "frontline"
+            ]
+          },
+          {
+            "id": "dome-shield",
+            "name": "Dome Shield",
+            "roles": [
+              "support",
+              "frontline"
+            ]
+          },
+          {
+            "id": "explosive-mine",
+            "name": "Explosive Mine",
+            "roles": [
+              "frontline"
+            ]
+          },
+          {
+            "id": "healing-emitter",
+            "name": "Healing Emitter",
+            "roles": [
+              "support"
+            ]
+          },
+          {
+            "id": "lockbolt",
+            "name": "Lockbolt",
+            "roles": [
+              "frontline"
+            ]
+          },
+          {
+            "id": "pyro-mine",
+            "name": "Pyro Mine",
+            "roles": [
+              "frontline"
+            ]
+          },
+          {
+            "id": "rpg-7",
+            "name": "RPG-7",
+            "roles": [
+              "frontline"
+            ]
+          },
+          {
+            "id": "proximity-sensor",
+            "name": "Proximity Sensor",
+            "roles": [
+              "sniper"
+            ]
+          },
+          {
+            "id": "frag-grenade",
+            "name": "Frag Grenade",
+            "roles": [
+              "frontline"
+            ]
+          },
+          {
+            "id": "goo-grenade",
+            "name": "Goo Grenade",
+            "roles": [
+              "support"
+            ]
+          },
+          {
+            "id": "pyro-grenade",
+            "name": "Pyro Grenade",
+            "roles": [
+              "frontline"
+            ]
+          },
+          {
+            "id": "smoke-grenade",
+            "name": "Smoke Grenade",
+            "roles": [
+              "support"
+            ]
+          },
+          {
+            "id": "flashbang",
+            "name": "Flashbang",
+            "roles": [
+              "flanker"
+            ]
+          },
+          {
+            "id": "gas-grenade",
+            "name": "Gas Grenade",
+            "roles": [
+              "frontline"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "challenges": [
+    {
+      "id": "jump-only",
+      "tier": "spicy",
+      "text": {
+        "tr": "Sadece zıplayarak ilerle (yerde yürümek yasak)",
+        "en": "Move only by jumping (no walking on the ground)"
+      }
+    },
+    {
+      "id": "no-reload-cancel",
+      "tier": "spicy",
+      "text": {
+        "tr": "Şarjör bitmeden asla reload yapma",
+        "en": "Never reload before your mag is empty"
+      }
+    },
+    {
+      "id": "crouch-fights",
+      "tier": "spicy",
+      "text": {
+        "tr": "Çatışmaları sadece çömelerek yap",
+        "en": "Only fight while crouched"
+      }
+    },
+    {
+      "id": "no-stairs",
+      "tier": "spicy",
+      "text": {
+        "tr": "Merdiven kullanmak yasak",
+        "en": "Stairs are forbidden"
+      }
+    },
+    {
+      "id": "gadgets-first",
+      "tier": "spicy",
+      "text": {
+        "tr": "Her çatışmayı bir gadget ile başlat",
+        "en": "Open every fight with a gadget"
+      }
+    },
+    {
+      "id": "melee-finish",
+      "tier": "spicy",
+      "text": {
+        "tr": "Her raundda en az bir düşmanı yakın dövüşle bitir",
+        "en": "Finish at least one enemy with melee every round"
+      }
+    },
+    {
+      "id": "pings-only",
+      "tier": "spicy",
+      "text": {
+        "tr": "Sesli iletişim yok, sadece ping",
+        "en": "No voice comms, pings only"
+      }
+    },
+    {
+      "id": "revive-everyone",
+      "tier": "spicy",
+      "text": {
+        "tr": "Düşen her takım arkadaşını kaldırmak zorundasın",
+        "en": "You must revive every downed teammate"
+      }
+    },
+    {
+      "id": "doors-closed",
+      "tier": "spicy",
+      "text": {
+        "tr": "Açtığın her kapıyı arkandan kapat",
+        "en": "Close every door you open behind you"
+      }
+    },
+    {
+      "id": "heal-others-only",
+      "tier": "spicy",
+      "text": {
+        "tr": "Can yenileme gadget'ı varsa sadece takım arkadaşına kullan",
+        "en": "Healing gadgets may only be used on teammates"
+      }
+    },
+    {
+      "id": "hip-fire",
+      "tier": "cursed",
+      "text": {
+        "tr": "Nişan almak yasak, sadece hip-fire",
+        "en": "No aiming down sights, hip-fire only"
+      }
+    },
+    {
+      "id": "emote-first",
+      "tier": "cursed",
+      "text": {
+        "tr": "Düşmanı görünce emote at, sonra savaş",
+        "en": "Emote when you spot an enemy, then fight"
+      }
+    },
+    {
+      "id": "floor-is-lava",
+      "tier": "cursed",
+      "text": {
+        "tr": "Zemin lav: mümkün olduğunca çatılarda kal",
+        "en": "The floor is lava: stay on rooftops as much as possible"
+      }
+    },
+    {
+      "id": "gadgets-after-death",
+      "tier": "cursed",
+      "text": {
+        "tr": "Raunddaki ilk ölümünden sonra sadece gadget kullanabilirsin",
+        "en": "After your first death each round, gadgets only"
+      }
+    },
+    {
+      "id": "destroy-everything",
+      "tier": "cursed",
+      "text": {
+        "tr": "Gördüğün her yıkılabilir duvarı yık",
+        "en": "Destroy every destructible wall you see"
+      }
+    },
+    {
+      "id": "bodyguard",
+      "tier": "cursed",
+      "text": {
+        "tr": "Takımdan birini koru: ondan 10 metreden uzaklaşma",
+        "en": "Bodyguard: never leave a teammate's side (10 m)"
+      }
+    },
+    {
+      "id": "silent-hunter",
+      "tier": "cursed",
+      "text": {
+        "tr": "Sadece arkadan saldırabilirsin",
+        "en": "You may only attack enemies from behind"
+      }
+    },
+    {
+      "id": "far-start",
+      "tier": "cursed",
+      "text": {
+        "tr": "Her raunda hedefe en uzak noktadan başla",
+        "en": "Start every round from the point farthest from the objective"
+      }
+    }
+  ],
+  "compositions": {
+    "2": [
+      [
+        "support",
+        "frontline"
+      ],
+      [
+        "flanker",
+        "frontline"
+      ],
+      [
+        "support",
+        "flanker"
+      ]
+    ],
+    "3": [
+      [
+        "support",
+        "frontline",
+        "flanker"
+      ],
+      [
+        "support",
+        "frontline",
+        "sniper"
+      ],
+      [
+        "support",
+        "flanker",
+        "sniper"
+      ]
+    ],
+    "4": [
+      [
+        "support",
+        "frontline",
+        "flanker",
+        "sniper"
+      ],
+      [
+        "support",
+        "support",
+        "frontline",
+        "flanker"
+      ]
+    ],
+    "5": [
+      [
+        "support",
+        "support",
+        "frontline",
+        "flanker",
+        "sniper"
+      ],
+      [
+        "support",
+        "frontline",
+        "frontline",
+        "flanker",
+        "sniper"
+      ]
+    ]
+  }
+}
