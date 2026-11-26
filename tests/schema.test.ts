@@ -84,3 +84,19 @@ describe("displayOrder", () => {
     expect(() => parseGame({ ...clone(), displayOrder: order })).toThrow();
   });
 });
+
+describe("slot icon", () => {
+  const withIcon = (icon: unknown) => {
+    const raw = clone();
+    (raw.slots[0] as Record<string, unknown>).icon = icon;
+    return raw;
+  };
+
+  test.each(["weapon", "specialization", "gadget"])("accepts built-in icon %s", (icon) => {
+    expect(parseGame(withIcon(icon)).slots[0]!.icon).toBe(icon);
+  });
+
+  test("rejects unknown icon", () => {
+    expect(() => parseGame(withIcon("<svg>"))).toThrow();
+  });
+});

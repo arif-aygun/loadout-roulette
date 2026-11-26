@@ -11,6 +11,7 @@ import {
   type Slot,
 } from "../core";
 import { LANGS, loc, t, type MessageKey } from "./i18n";
+import { slotIconSvg } from "./icons";
 
 export type CopyState = "idle" | "copied" | "fallback";
 
@@ -124,7 +125,7 @@ function renderTile(v: ViewState, slot: Slot, item: Item, order: number): string
     ? `<img src="${esc(item.image)}" alt="" width="160" height="160" loading="lazy" decoding="async" referrerpolicy="no-referrer" />`
     : "";
   return `<li class="tile tile-${esc(slot.id)}${item.image ? "" : " no-img"}" data-item="${esc(item.id)}" data-slot="${esc(slot.id)}" style="--d:${order}" title="${esc(loc(v.lang, slot.name))}">
-    <div class="tile-art">${img}</div>
+    <div class="tile-art">${img}${slot.icon ? `<span class="tile-badge" data-icon="${slot.icon}" aria-hidden="true">${slotIconSvg(slot.icon)}</span>` : ""}</div>
     <span class="tile-name" lang="en">${esc(item.name)}</span>
   </li>`;
 }

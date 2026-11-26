@@ -203,3 +203,19 @@ describe("ui polish", () => {
     expect(mount("?seed=abc123").querySelector("footer")!.textContent).toContain("Embark");
   });
 });
+
+describe("ui slot badges", () => {
+  test("tiles show the slot's icon badge when the slot defines one", () => {
+    const g = structuredClone(fixture) as typeof fixture;
+    (g.slots[0] as Record<string, unknown>).icon = "weapon";
+    (g.slots[2] as Record<string, unknown>).icon = "gadget";
+    const root = mount("?seed=abc123", [parseGame(g)]);
+    const card = cards(root)[0]!;
+    const badgeOf = (slot: string) =>
+      card.querySelector(`[data-slot=${slot}] .tile-badge`)?.getAttribute("data-icon") ?? null;
+    expect(badgeOf("weapon")).toBe("weapon");
+    expect(badgeOf("gadget")).toBe("gadget");
+    expect(badgeOf("spec")).toBeNull();
+    expect(card.querySelector(".tile-badge")!.getAttribute("aria-hidden")).toBe("true");
+  });
+});

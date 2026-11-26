@@ -43,7 +43,8 @@
         "tr": "Silah",
         "en": "Weapon"
       },
-      "count": 1
+      "count": 1,
+      "icon": "weapon"
     },
     {
       "id": "specialization",
@@ -51,7 +52,8 @@
         "tr": "Specialization",
         "en": "Specialization"
       },
-      "count": 1
+      "count": 1,
+      "icon": "specialization"
     },
     {
       "id": "gadget",
@@ -59,7 +61,8 @@
         "tr": "Gadget'lar",
         "en": "Gadgets"
       },
-      "count": 3
+      "count": 3,
+      "icon": "gadget"
     }
   ],
   "classes": [

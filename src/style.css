@@ -242,7 +242,7 @@ select {
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
-.card-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-content: start; gap: var(--s-1) var(--s-3); }
+.card-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; gap: var(--s-1) var(--s-3); }
 .card-no {
   font-family: var(--font-display);
   font-weight: 800;
@@ -272,6 +272,7 @@ select {
   font-size: 0.8125rem;
   line-height: 1.5;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 .btn-reroll {
   display: grid;
@@ -283,6 +284,7 @@ select {
   background: var(--ink-2);
   transition: border-color 120ms var(--ease-out), transform 120ms var(--ease-out);
 }
+.card-head .btn-reroll { grid-column: 1; grid-row: 2; justify-self: start; }
 .btn-reroll:hover { border-color: var(--text); }
 .btn-reroll:active { transform: rotate(-30deg); }
 .card-body { min-width: 0; container-type: inline-size; }
@@ -351,6 +353,24 @@ select {
   text-transform: uppercase;
   overflow-wrap: break-word;
   hyphens: auto;
+}
+/* Slot badge, bottom-left of the art like the in-game cards. */
+.tile-badge {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.92);
+  color: var(--tile-ink);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08);
+}
+@container (max-width: 560px) {
+  .tile-badge { left: 4px; bottom: 4px; width: 22px; height: 22px; }
+  .tile-badge svg { width: 14px; height: 14px; }
 }
 .tile.no-img .tile-art { display: none; }
 .tile.no-img { justify-content: flex-end; aspect-ratio: 1; }

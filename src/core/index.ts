@@ -16,6 +16,8 @@ export {
   type LocalizedText,
   type Role,
   type Slot,
+  SLOT_ICONS,
+  type SlotIcon,
 } from "./schema";
 export { assignRoles } from "./roles";
 export { rollPlayer, rollTeam, type PlayerLoadout, type PlayerRollOptions, type RollSettings } from "./roll";

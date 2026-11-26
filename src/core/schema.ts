@@ -10,6 +10,9 @@ export const ROLE_FITS: readonly RoleFit[] = ["strict", "balanced", "loose"];
 export const ROLE_FIT_CHANCE: Record<RoleFit, number> = { strict: 1, balanced: 0.7, loose: 0.4 };
 export const DEFAULT_ROLE_FIT: RoleFit = "balanced";
 
+export const SLOT_ICONS = ["weapon", "specialization", "gadget"] as const;
+export type SlotIcon = (typeof SLOT_ICONS)[number];
+
 const id = z.string().regex(/^[a-z0-9][a-z0-9-]*$/, "id must be lowercase kebab-case");
 const LocalizedTextSchema = z.object({ tr: z.string().min(1), en: z.string().min(1) });
 
@@ -32,7 +35,17 @@ const BaseGameSchema = z.object({
   /** Ownership / non-affiliation notice shown in the footer. */
   credit: LocalizedTextSchema.optional(),
   roles: z.array(z.object({ id, name: LocalizedTextSchema })).min(1),
-  slots: z.array(z.object({ id, name: LocalizedTextSchema, count: z.number().int().min(1) })).min(1),
+  slots: z
+    .array(
+      z.object({
+        id,
+        name: LocalizedTextSchema,
+        count: z.number().int().min(1),
+        /** Built-in badge glyph shown on the tile (never raw markup from data). */
+        icon: z.enum(SLOT_ICONS).optional(),
+      }),
+    )
+    .min(1),
   classes: z
     .array(z.object({ id, name: z.string().min(1), items: z.record(z.string(), z.array(ItemSchema)) }))
     .min(1),
