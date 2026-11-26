@@ -31,14 +31,18 @@ function safeStorage(win: Window): Storage | null {
 export function startApp(root: HTMLElement, games: readonly Game[], win: Window): void {
   const storage = safeStorage(win);
   const findGame = (id: string): Game => games.find((g) => g.id === id) ?? (games[0] as Game);
-  const parsed = parseSettings(win.location.search, games.map((g) => g.id));
-  const initialGame = findGame(parsed.settings.gameId);
+  /** Reads settings from the current URL; normalizes the address bar when it had no valid seed. */
+  const readLink = (): Pick<AppState, "settings" | "seasonWarning"> => {
+    const parsed = parseSettings(win.location.search, games.map((g) => g.id));
+    const game = findGame(parsed.settings.gameId);
+    if (!parsed.hadSeed) win.history.replaceState(null, "", serializeSettings(parsed.settings, game.season));
+    const stale = parsed.linkSeason !== null && parsed.linkSeason !== game.season;
+    return { settings: parsed.settings, seasonWarning: stale ? parsed.linkSeason : null };
+  };
 
   let state: AppState = {
-    settings: parsed.settings,
+    ...readLink(),
     lang: detectLang(storage, win.navigator.language),
-    seasonWarning:
-      parsed.linkSeason !== null && parsed.linkSeason !== initialGame.season ? parsed.linkSeason : null,
     copyState: "idle",
   };
 
@@ -120,11 +124,9 @@ export function startApp(root: HTMLElement, games: readonly Game[], win: Window)
   });
 
   win.addEventListener("popstate", () => {
-    const next = parseSettings(win.location.search, games.map((g) => g.id));
-    state = { ...state, settings: next.settings, copyState: "idle" };
+    state = { ...state, ...readLink(), copyState: "idle" };
     render();
   });
 
-  if (!parsed.hadSeed) win.history.replaceState(null, "", serializeSettings(state.settings, initialGame.season));
   render();
 }

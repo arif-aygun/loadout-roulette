@@ -104,3 +104,16 @@ describe("ui", () => {
     expect(params().get("seed")).toBe("abc123");
   });
 });
+
+describe("ui history", () => {
+  test("back button restores season warning", async () => {
+    const root = mount("?seed=abc123&s=OLD");
+    root.querySelector<HTMLButtonElement>("[data-action=roll]")!.click();
+    expect(root.querySelector("[data-season-warning]")).toBeNull();
+    const popped = new Promise((r) => window.addEventListener("popstate", r, { once: true }));
+    window.history.back();
+    await popped;
+    expect(params().get("seed")).toBe("abc123");
+    expect(root.querySelector("[data-season-warning]")).not.toBeNull();
+  });
+});
