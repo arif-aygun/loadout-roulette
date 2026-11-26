@@ -48,3 +48,24 @@ describe("parseGame", () => {
     expect(() => parseGame(raw)).toThrow(/heavy.*gadget/);
   });
 });
+
+describe("item image", () => {
+  const withImage = (image: unknown) => {
+    const raw = clone();
+    (raw.classes[0]!.items.weapon[0] as Record<string, unknown>).image = image;
+    return raw;
+  };
+
+  test("accepts an https image url", () => {
+    const game = parseGame(withImage("https://example.com/a.webp"));
+    expect(game.classes[0]!.items.weapon![0]!.image).toBe("https://example.com/a.webp");
+  });
+
+  test.each(["javascript:alert(1)", "http://example.com/a.png", "not a url", 42])("rejects image %s", (image) => {
+    expect(() => parseGame(withImage(image))).toThrow();
+  });
+
+  test("image is optional", () => {
+    expect(parseGame(fixture).classes[0]!.items.weapon![0]!.image).toBeUndefined();
+  });
+});

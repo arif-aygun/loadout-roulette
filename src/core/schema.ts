@@ -18,6 +18,11 @@ const ItemSchema = z.object({
   name: z.string().min(1),
   roles: z.array(id).default([]),
   modes: z.array(z.string()).default([]),
+  /** Optional icon; https only so data can never inject other schemes into the page. */
+  image: z
+    .string()
+    .regex(/^https:\/\/[^\s"'<>]+$/, "image must be an https URL")
+    .optional(),
 });
 
 const BaseGameSchema = z.object({
