@@ -97,10 +97,9 @@ describe("ui", () => {
 
   test("changing team size keeps seed", () => {
     const root = mount("?seed=abc123&size=2");
-    const select = root.querySelector<HTMLSelectElement>("[data-control=size]")!;
-    select.value = "4";
-    select.dispatchEvent(new Event("change", { bubbles: true }));
+    root.querySelector<HTMLButtonElement>("[data-size='4']")!.click();
     expect(cards(root)).toHaveLength(4);
+    expect(root.querySelector("[data-size='4']")!.getAttribute("aria-pressed")).toBe("true");
     expect(params().get("seed")).toBe("abc123");
   });
 });
@@ -124,6 +123,73 @@ describe("ui role fit", () => {
     const root = mount("?seed=abc123&size=3&synergy=1");
     root.querySelector<HTMLButtonElement>("[data-fit=loose]")!.click();
     expect(params().get("fit")).toBe("loose");
-    expect(root.querySelector("[data-fit=loose]")!.classList.contains("on")).toBe(true);
+    expect(root.querySelector("[data-fit=loose]")!.getAttribute("aria-pressed")).toBe("true");
+  });
+});
+
+describe("ui loadout tiles", () => {
+  const iconGame = () => {
+    const g = structuredClone(fixture) as typeof fixture;
+    g.classes.forEach((c) =>
+      Object.values(c.items).forEach((items) =>
+        items.forEach((i) => { (i as Record<string, unknown>).image = `https://example.com/${i.id}.webp`; }),
+      ),
+    );
+    return parseGame(g);
+  };
+
+  test("each loadout item renders an icon tile with name and alt text", () => {
+    const root = mount("?seed=abc123", [iconGame()]);
+    const tiles = [...cards(root)[0]!.querySelectorAll<HTMLElement>("[data-item]")];
+    expect(tiles).toHaveLength(5);
+    for (const tile of tiles) {
+      const img = tile.querySelector("img")!;
+      expect(img.getAttribute("src")).toBe(`https://example.com/${tile.dataset.item}.webp`);
+      expect(img.getAttribute("referrerpolicy")).toBe("no-referrer");
+      expect(img.getAttribute("alt")).toBe("");
+      expect(tile.textContent!.trim().length).toBeGreaterThan(0);
+    }
+  });
+
+  test("weapon tile comes first and is marked as the wide slot", () => {
+    const root = mount("?seed=abc123", [iconGame()]);
+    const first = cards(root)[0]!.querySelector<HTMLElement>("[data-item]")!;
+    expect(first.dataset.slot).toBe("weapon");
+  });
+
+  test("broken icon falls back to a text tile", () => {
+    const root = mount("?seed=abc123", [iconGame()]);
+    const img = root.querySelector<HTMLImageElement>("[data-item] img")!;
+    img.dispatchEvent(new Event("error"));
+    expect(img.closest("[data-item]")!.classList.contains("no-img")).toBe(true);
+  });
+
+  test("items without image render without img element", () => {
+    const root = mount("?seed=abc123");
+    expect(root.querySelector("[data-item] img")).toBeNull();
+  });
+});
+
+describe("ui polish", () => {
+  test("reroll keeps keyboard focus on the same reroll button", () => {
+    const root = mount("?seed=abc123&size=3");
+    const btn = cards(root)[1]!.querySelector<HTMLButtonElement>("[data-action=reroll]")!;
+    btn.focus();
+    btn.click();
+    const active = document.activeElement as HTMLElement;
+    expect(active.dataset.action).toBe("reroll");
+    expect(active.dataset.index).toBe("1");
+  });
+
+  test("reroll reveals only that card; roll reveals all", () => {
+    const root = mount("?seed=abc123&size=3");
+    cards(root)[1]!.querySelector<HTMLButtonElement>("[data-action=reroll]")!.click();
+    expect(cards(root).map((c) => c.classList.contains("reveal"))).toEqual([false, true, false]);
+    root.querySelector<HTMLButtonElement>("[data-action=roll]")!.click();
+    expect(cards(root).every((c) => c.classList.contains("reveal"))).toBe(true);
+  });
+
+  test("footer carries the non-affiliation notice", () => {
+    expect(mount("?seed=abc123").querySelector("footer")!.textContent).toContain("Embark");
   });
 });

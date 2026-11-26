@@ -29,6 +29,8 @@ const BaseGameSchema = z.object({
   id,
   name: z.string().min(1),
   season: z.string().min(1),
+  /** Ownership / non-affiliation notice shown in the footer. */
+  credit: LocalizedTextSchema.optional(),
   roles: z.array(z.object({ id, name: LocalizedTextSchema })).min(1),
   slots: z.array(z.object({ id, name: LocalizedTextSchema, count: z.number().int().min(1) })).min(1),
   classes: z

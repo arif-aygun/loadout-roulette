@@ -2,6 +2,10 @@
   "id": "the-finals",
   "name": "THE FINALS",
   "season": "S12",
+  "credit": {
+    "tr": "Hayran yapımıdır; Embark Studios ile bağlantısı yoktur ve onlar tarafından onaylanmamıştır. THE FINALS, eşya adları ve görselleri © Embark Studios. İkonlar THE FINALS Wiki (thefinals.wiki) üzerinden gösterilir.",
+    "en": "Fan-made; not affiliated with or endorsed by Embark Studios. THE FINALS, item names and images © Embark Studios. Icons are shown from THE FINALS Wiki (thefinals.wiki)."
+  },
   "roles": [
     {
       "id": "support",
