@@ -119,25 +119,41 @@ function renderActions(v: ViewState): string {
   </div>`;
 }
 
-function renderTile(v: ViewState, slot: Slot, item: Item): string {
+function renderTile(v: ViewState, slot: Slot, item: Item, order: number): string {
   const img = item.image
     ? `<img src="${esc(item.image)}" alt="" width="160" height="160" loading="lazy" decoding="async" referrerpolicy="no-referrer" />`
     : "";
-  return `<li class="tile tile-${esc(slot.id)}${item.image ? "" : " no-img"}" data-item="${esc(item.id)}" data-slot="${esc(slot.id)}" title="${esc(loc(v.lang, slot.name))}">
+  return `<li class="tile tile-${esc(slot.id)}${item.image ? "" : " no-img"}" data-item="${esc(item.id)}" data-slot="${esc(slot.id)}" style="--d:${order}" title="${esc(loc(v.lang, slot.name))}">
     <div class="tile-art">${img}</div>
     <span class="tile-name" lang="en">${esc(item.name)}</span>
   </li>`;
 }
 
+function orderedSlots(game: Game): Slot[] {
+  const order = game.displayOrder ?? game.slots.map((s) => s.id);
+  return order
+    .map((id) => game.slots.find((s) => s.id === id))
+    .filter((s): s is Slot => s !== undefined);
+}
+
+/** In-game style strip: one labelled group per slot, every item a square tile. */
 function renderLoadout(v: ViewState, p: PlayerLoadout): string {
   const cls = v.game.classes.find((c) => c.id === p.classId);
-  const tiles = v.game.slots.flatMap((slot) =>
-    (p.slots[slot.id] ?? [])
+  let order = 0;
+  const groups = orderedSlots(v.game).map((slot) => {
+    const tiles = (p.slots[slot.id] ?? [])
       .map((id) => cls?.items[slot.id]?.find((i) => i.id === id))
       .filter((item): item is Item => item !== undefined)
-      .map((item) => renderTile(v, slot, item)),
-  );
-  return `<ul class="loadout">${tiles.join("")}</ul>`;
+      .map((item) => renderTile(v, slot, item, order++));
+    return `<div class="group" data-group="${esc(slot.id)}" style="--n:${tiles.length}">
+      <h3 class="group-label">${esc(loc(v.lang, slot.name))}</h3>
+      <ul class="group-tiles">${tiles.join("")}</ul>
+    </div>`;
+  });
+  const firstSlot = orderedSlots(v.game)[0];
+  const first = Math.max(1, firstSlot ? (p.slots[firstSlot.id] ?? []).length : 1);
+  const total = Object.values(p.slots).reduce((sum, ids) => sum + ids.length, 0);
+  return `<div class="loadout" style="--first:${first};--rest:${Math.max(1, total - first)}">${groups.join("")}</div>`;
 }
 
 function renderChallenges(v: ViewState, p: PlayerLoadout): string {
@@ -145,7 +161,8 @@ function renderChallenges(v: ViewState, p: PlayerLoadout): string {
     .map((id) => v.game.challenges.find((c) => c.id === id))
     .map((c) => (c ? `<li class="rule rule-${c.tier}">${esc(loc(v.lang, c.text))}</li>` : ""))
     .join("");
-  return items ? `<ul class="rules" aria-label="${esc(t(v.lang, "challenges"))}">${items}</ul>` : "";
+  if (!items) return "";
+  return `<div class="rules-group"><h3 class="group-label">${esc(t(v.lang, "challenges"))}</h3><ul class="rules">${items}</ul></div>`;
 }
 
 function renderCard(v: ViewState, p: PlayerLoadout): string {
@@ -166,7 +183,7 @@ function renderCard(v: ViewState, p: PlayerLoadout): string {
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>
       </button>
     </header>
-    ${renderLoadout(v, p)}
+    <div class="card-body">${renderLoadout(v, p)}</div>
     ${renderChallenges(v, p)}
   </article>`;
 }

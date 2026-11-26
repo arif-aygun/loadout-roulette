@@ -11,6 +11,9 @@
   --muted: #a3a8b0;
   --tile: #d3d9df;
   --tile-ink: #111316;
+  --band: #0b0b0c;
+  --band-ink: #ffffff;
+  --tile-radius: 6px;
   --signal: #e01e37;
   --signal-ink: #ffffff;
   --focus: #ffd23f;
@@ -225,23 +228,21 @@ select {
 }
 
 /* ---------- Team ---------- */
-.team {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  align-items: start;
-  gap: var(--s-4);
-  margin-top: var(--s-5);
-}
-.team-1 { grid-template-columns: minmax(0, 420px); }
+/* One player per row, like a lobby: identity on the left, the in-game loadout strip on the right. */
+.team { display: grid; gap: var(--s-3); margin-top: var(--s-5); }
 
 .card {
+  display: grid;
+  grid-template-columns: minmax(170px, 200px) minmax(0, 760px) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s-5);
   min-width: 0;
-  padding: var(--s-4);
+  padding: var(--s-4) var(--s-5);
   background: var(--ink-1);
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
-.card-head { display: flex; align-items: center; gap: var(--s-3); margin-bottom: var(--s-4); }
+.card-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-content: start; gap: var(--s-1) var(--s-3); }
 .card-no {
   font-family: var(--font-display);
   font-weight: 800;
@@ -250,7 +251,8 @@ select {
   color: var(--line-strong);
   font-variant-numeric: tabular-nums;
 }
-.card-id { display: flex; flex-direction: column; min-width: 0; }
+.card-id { display: flex; flex-direction: column; gap: var(--s-1); min-width: 0; }
+.card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
 .card-player { font-size: 0.875rem; color: var(--muted); }
 .card-class {
   margin: 0;
@@ -260,7 +262,6 @@ select {
   line-height: 1;
   text-transform: uppercase;
 }
-.card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
 .card-role {
   padding: 0 var(--s-2);
   border-radius: var(--radius);
@@ -271,14 +272,12 @@ select {
   font-size: 0.8125rem;
   line-height: 1.5;
   text-transform: uppercase;
-  white-space: nowrap;
 }
 .btn-reroll {
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
-  margin-left: auto;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   background: var(--ink-2);
@@ -286,13 +285,42 @@ select {
 }
 .btn-reroll:hover { border-color: var(--text); }
 .btn-reroll:active { transform: rotate(-30deg); }
+.card-body { min-width: 0; container-type: inline-size; }
 
-/* Loadout: weapon wide, specialization beside it, gadgets in a row — like the in-game build screen. */
+/* Loadout strip: one shared grid so every tile is the same size; an extra spacer column
+   sets the first group (specialization) a little apart, like the in-game build screen. */
 .loadout {
-  container-type: inline-size;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--s-2);
+  grid-template-columns:
+    repeat(var(--first), minmax(0, 1fr))
+    var(--s-2)
+    repeat(var(--rest), minmax(0, 1fr));
+  column-gap: var(--s-2);
+}
+.group {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: span var(--n);
+  min-width: 0;
+}
+.group:first-child { grid-column: 1 / span var(--n); }
+.group:nth-child(2) { grid-column: calc(var(--first) + 2) / span var(--n); }
+.group-label { grid-column: 1 / -1; }
+.group-label {
+  margin: 0 0 var(--s-2);
+  padding-bottom: var(--s-1);
+  border-bottom: 2px solid var(--line-strong);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.125rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.group-tiles {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -302,53 +330,64 @@ select {
   flex-direction: column;
   min-width: 0;
   background: var(--tile);
-  color: var(--tile-ink);
-  border-radius: var(--radius);
+  border-radius: var(--tile-radius);
   overflow: hidden;
 }
-.tile-weapon { grid-column: span 2; }
 .tile-art { position: relative; aspect-ratio: 1; }
-.tile-weapon .tile-art { aspect-ratio: 2 / 1; }
 .tile-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-.tile-weapon .tile-art img {
-  object-fit: contain;
-  /* Fade the square render's side edges into the tile so the wide slot reads as one surface. */
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent);
-}
 .tile-name {
-  padding: var(--s-1) var(--s-2) var(--s-2);
+  display: grid;
+  place-items: center;
+  min-height: 2.25rem;
+  padding: var(--s-1) var(--s-2);
+  background: var(--band);
+  color: var(--band-ink);
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.9375rem;
-  line-height: 1.1;
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.05;
+  text-align: center;
   text-transform: uppercase;
   overflow-wrap: break-word;
   hyphens: auto;
 }
-.tile-weapon .tile-name { font-size: 1.125rem; }
 .tile.no-img .tile-art { display: none; }
-.tile.no-img { justify-content: center; min-height: 72px; }
-.tile.no-img .tile-name { padding: var(--s-3) var(--s-2); }
+.tile.no-img { justify-content: flex-end; aspect-ratio: 1; }
 
-/* Challenges */
-.rules { margin: var(--s-4) 0 0; padding: 0; list-style: none; display: grid; gap: var(--s-2); }
+/* Narrow strip (phones): three equal columns — specialization + weapon on one row, gadgets below. */
+@container (max-width: 560px) {
+  .loadout { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--s-4); }
+  .group:first-child,
+  .group:nth-child(2) { grid-column: auto / span var(--n); }
+  .tile-name { font-size: 0.8125rem; min-height: 2rem; padding: var(--s-1); }
+  .group-label { font-size: 1rem; }
+}
+
+/* Challenges: their own labelled column beside the strip on wide screens. */
+.rules-group { min-width: 0; }
+.rules { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-2); }
 .rule { padding: var(--s-2) var(--s-3); border-left: 3px solid var(--spicy); background: var(--ink-2); }
 .rule-cursed { border-left-color: var(--cursed); }
 
-/* Reveal: tiles are dealt onto the card after a roll / reroll. */
+/* Reveal: tiles are dealt onto the strip after a roll / reroll. */
 @keyframes deal {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
 }
 .card.reveal .tile,
 .card.reveal .rule { animation: deal 320ms var(--ease-out) both; }
-.card.reveal .tile:nth-child(1) { animation-delay: calc(var(--i) * 70ms); }
-.card.reveal .tile:nth-child(2) { animation-delay: calc(var(--i) * 70ms + 50ms); }
-.card.reveal .tile:nth-child(3) { animation-delay: calc(var(--i) * 70ms + 100ms); }
-.card.reveal .tile:nth-child(4) { animation-delay: calc(var(--i) * 70ms + 140ms); }
-.card.reveal .tile:nth-child(5) { animation-delay: calc(var(--i) * 70ms + 180ms); }
-.card.reveal .rule { animation-delay: calc(var(--i) * 70ms + 240ms); }
+.card.reveal .tile { animation-delay: calc(var(--i) * 70ms + var(--d) * 45ms); }
+.card.reveal .rule { animation-delay: calc(var(--i) * 70ms + 260ms); }
+
+@media (max-width: 1180px) {
+  .card { grid-template-columns: minmax(150px, 180px) minmax(0, 1fr); }
+  .rules-group { grid-column: 2; }
+}
+@media (max-width: 960px) {
+  .card { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); padding: var(--s-4); }
+  .rules-group { grid-column: auto; }
+}
 
 /* ---------- Footer ---------- */
 .foot {
@@ -372,8 +411,4 @@ select {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-/* Narrow cards (4–5 players side by side): smaller names so they wrap at word boundaries. */
-@container (max-width: 260px) {
-  .tile-name { font-size: 0.75rem; padding: var(--s-1) 6px 6px; }
-  .tile-weapon .tile-name { font-size: 0.9375rem; }
-}
+

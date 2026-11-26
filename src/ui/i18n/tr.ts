@@ -26,7 +26,7 @@ export const tr = {
   copyFallback: "Kopyalanamadı, linki elle kopyala:",
   player: "Oyuncu {n}",
   role: "Rol",
-  challenges: "Meydan okuma",
+  challenges: "Meydan okumalar",
   seasonMismatch: "Bu link {link} sezonuna ait, şu anki veri {current}. Sonuç farklı olabilir.",
   noGames: "Henüz oyun verisi yok.",
   language: "Dil",

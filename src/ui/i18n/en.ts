@@ -28,7 +28,7 @@ export const en: Record<keyof typeof tr, string> = {
   copyFallback: "Couldn't copy, copy the link manually:",
   player: "Player {n}",
   role: "Role",
-  challenges: "Challenge",
+  challenges: "Challenges",
   seasonMismatch: "This link is from season {link}, current data is {current}. Results may differ.",
   noGames: "No game data yet.",
   language: "Language",

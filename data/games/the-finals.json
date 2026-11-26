@@ -56,7 +56,7 @@
     {
       "id": "gadget",
       "name": {
-        "tr": "Gadget",
+        "tr": "Gadget'lar",
         "en": "Gadgets"
       },
       "count": 3
@@ -1129,5 +1129,10 @@
         "sniper"
       ]
     ]
-  }
+  },
+  "displayOrder": [
+    "specialization",
+    "weapon",
+    "gadget"
+  ]
 }

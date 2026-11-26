@@ -69,3 +69,18 @@ describe("item image", () => {
     expect(parseGame(fixture).classes[0]!.items.weapon![0]!.image).toBeUndefined();
   });
 });
+
+describe("displayOrder", () => {
+  test("accepts a permutation of slot ids", () => {
+    const raw = { ...clone(), displayOrder: ["spec", "weapon", "gadget"] };
+    expect(parseGame(raw).displayOrder).toEqual(["spec", "weapon", "gadget"]);
+  });
+
+  test.each([
+    [["spec", "weapon"]],
+    [["spec", "weapon", "weapon"]],
+    [["spec", "weapon", "nope"]],
+  ])("rejects %j", (order) => {
+    expect(() => parseGame({ ...clone(), displayOrder: order })).toThrow();
+  });
+});

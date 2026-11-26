@@ -151,7 +151,17 @@ describe("ui loadout tiles", () => {
     }
   });
 
-  test("weapon tile comes first and is marked as the wide slot", () => {
+  test("tiles follow displayOrder and sit under labelled slot groups", () => {
+    const g = iconGame();
+    const root = mount("?seed=abc123", [{ ...g, displayOrder: ["spec", "weapon", "gadget"] }]);
+    const card = cards(root)[0]!;
+    const slots = [...card.querySelectorAll<HTMLElement>("[data-item]")].map((t) => t.dataset.slot);
+    expect(slots).toEqual(["spec", "weapon", "gadget", "gadget", "gadget"]);
+    const labels = [...card.querySelectorAll("[data-group] .group-label")].map((l) => l.textContent);
+    expect(labels).toEqual(["Uzmanlık", "Silah", "Gadget"]);
+  });
+
+  test("without displayOrder tiles follow slot definition order", () => {
     const root = mount("?seed=abc123", [iconGame()]);
     const first = cards(root)[0]!.querySelector<HTMLElement>("[data-item]")!;
     expect(first.dataset.slot).toBe("weapon");

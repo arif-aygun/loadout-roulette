@@ -40,6 +40,8 @@ const BaseGameSchema = z.object({
     z.object({ id, text: LocalizedTextSchema, tier: z.enum(["spicy", "cursed"]) }),
   ),
   compositions: z.record(z.string(), z.array(z.array(id))).default({}),
+  /** UI order of slots; rolling always uses `slots` order so links stay stable. */
+  displayOrder: z.array(id).optional(),
 });
 
 type RawGame = z.infer<typeof BaseGameSchema>;
@@ -90,6 +92,15 @@ function checkGame(g: RawGame, ctx: z.RefinementCtx): void {
   }
 
   checkClasses(g, issue);
+
+  if (g.displayOrder) {
+    const slotIds = g.slots.map((s) => s.id);
+    const ok =
+      g.displayOrder.length === slotIds.length &&
+      new Set(g.displayOrder).size === slotIds.length &&
+      g.displayOrder.every((s) => slotIds.includes(s));
+    if (!ok) issue(`displayOrder: must list each slot id exactly once (${slotIds.join(", ")})`);
+  }
 
   if (!g.challenges.some((c) => c.tier === "spicy")) issue("challenges: need at least one spicy");
   if (!g.challenges.some((c) => c.tier === "cursed")) issue("challenges: need at least one cursed");
