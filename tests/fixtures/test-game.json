@@ -1,0 +1,93 @@
+{
+  "id": "test-game",
+  "name": "Test Game",
+  "season": "T1",
+  "roles": [
+    { "id": "support", "name": { "tr": "Destek", "en": "Support" } },
+    { "id": "frontline", "name": { "tr": "Ön hat", "en": "Frontline" } },
+    { "id": "flanker", "name": { "tr": "Kanat", "en": "Flanker" } },
+    { "id": "sniper", "name": { "tr": "Keskin nişancı", "en": "Sniper" } }
+  ],
+  "slots": [
+    { "id": "weapon", "name": { "tr": "Silah", "en": "Weapon" }, "count": 1 },
+    { "id": "spec", "name": { "tr": "Uzmanlık", "en": "Specialization" }, "count": 1 },
+    { "id": "gadget", "name": { "tr": "Gadget", "en": "Gadget" }, "count": 3 }
+  ],
+  "classes": [
+    {
+      "id": "light",
+      "name": "Test Light",
+      "items": {
+        "weapon": [
+          { "id": "l-rifle", "name": "Test Long Rifle", "roles": ["sniper"] },
+          { "id": "l-smg", "name": "Test SMG", "roles": ["flanker"] }
+        ],
+        "spec": [
+          { "id": "l-cloak", "name": "Test Cloak", "roles": ["flanker"] },
+          { "id": "l-dash", "name": "Test Dash" }
+        ],
+        "gadget": [
+          { "id": "l-g1", "name": "Test Light Gadget 1", "roles": ["flanker"] },
+          { "id": "l-g2", "name": "Test Light Gadget 2" },
+          { "id": "l-g3", "name": "Test Light Gadget 3" },
+          { "id": "l-g4", "name": "Test Light Gadget 4", "roles": ["sniper"] },
+          { "id": "l-g5", "name": "Test Light Gadget 5" }
+        ]
+      }
+    },
+    {
+      "id": "medium",
+      "name": "Test Medium",
+      "items": {
+        "weapon": [
+          { "id": "m-ar", "name": "Test Assault Rifle" },
+          { "id": "m-pistol", "name": "Test Pistol", "roles": ["support"] }
+        ],
+        "spec": [
+          { "id": "m-beam", "name": "Test Heal Beam", "roles": ["support"] },
+          { "id": "m-turret", "name": "Test Turret", "roles": ["frontline"] }
+        ],
+        "gadget": [
+          { "id": "m-g1", "name": "Test Medium Gadget 1", "roles": ["support"] },
+          { "id": "m-g2", "name": "Test Medium Gadget 2" },
+          { "id": "m-g3", "name": "Test Medium Gadget 3" },
+          { "id": "m-g4", "name": "Test Medium Gadget 4" },
+          { "id": "m-g5", "name": "Test Medium Gadget 5", "roles": ["support"] }
+        ]
+      }
+    },
+    {
+      "id": "heavy",
+      "name": "Test Heavy",
+      "items": {
+        "weapon": [
+          { "id": "h-shotgun", "name": "Test Shotgun", "roles": ["frontline"] },
+          { "id": "h-lmg", "name": "Test LMG" }
+        ],
+        "spec": [
+          { "id": "h-shield", "name": "Test Shield", "roles": ["frontline", "support"] },
+          { "id": "h-charge", "name": "Test Charge", "roles": ["frontline"] }
+        ],
+        "gadget": [
+          { "id": "h-g1", "name": "Test Heavy Gadget 1", "roles": ["frontline"] },
+          { "id": "h-g2", "name": "Test Heavy Gadget 2" },
+          { "id": "h-g3", "name": "Test Heavy Gadget 3" },
+          { "id": "h-g4", "name": "Test Heavy Gadget 4" },
+          { "id": "h-g5", "name": "Test Heavy Gadget 5" }
+        ]
+      }
+    }
+  ],
+  "challenges": [
+    { "id": "s1", "text": { "tr": "Test spicy 1", "en": "Test spicy 1" }, "tier": "spicy" },
+    { "id": "s2", "text": { "tr": "Test spicy 2", "en": "Test spicy 2" }, "tier": "spicy" },
+    { "id": "s3", "text": { "tr": "Test spicy 3", "en": "Test spicy 3" }, "tier": "spicy" },
+    { "id": "s4", "text": { "tr": "Test spicy 4", "en": "Test spicy 4" }, "tier": "spicy" },
+    { "id": "c1", "text": { "tr": "Test cursed 1", "en": "Test cursed 1" }, "tier": "cursed" },
+    { "id": "c2", "text": { "tr": "Test cursed 2", "en": "Test cursed 2" }, "tier": "cursed" },
+    { "id": "c3", "text": { "tr": "Test cursed 3", "en": "Test cursed 3" }, "tier": "cursed" }
+  ],
+  "compositions": {
+    "3": [["support", "frontline", "flanker"]]
+  }
+}

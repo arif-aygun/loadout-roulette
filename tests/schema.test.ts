@@ -1,0 +1,50 @@
+import { describe, expect, test } from "vitest";
+import { parseGame } from "../src/core/schema";
+import fixture from "./fixtures/test-game.json";
+
+type Raw = typeof fixture & Record<string, unknown>;
+const clone = (): Raw => structuredClone(fixture) as Raw;
+
+describe("parseGame", () => {
+  test("fixture parses", () => {
+    expect(parseGame(fixture).id).toBe("test-game");
+  });
+
+  test("roles/modes default to [] and compositions to {}", () => {
+    const raw = clone() as Record<string, unknown>;
+    delete raw.compositions;
+    const game = parseGame(raw);
+    const dash = game.classes[0]?.items.spec?.find((i) => i.id === "l-dash");
+    expect(dash?.roles).toEqual([]);
+    expect(dash?.modes).toEqual([]);
+    expect(game.compositions).toEqual({});
+  });
+
+  const broken: Array<[string, (g: Raw) => void]> = [
+    ["unknown item role", (g) => { g.classes[0]!.items.weapon[0]!.roles = ["tank"]; }],
+    ["unknown composition role", (g) => { g.compositions["3"] = [["support", "frontline", "tank"]]; }],
+    ["composition length mismatch", (g) => { g.compositions["3"] = [["support", "frontline"]]; }],
+    ["too few items for slot count", (g) => { g.classes[0]!.items.gadget = g.classes[0]!.items.gadget.slice(0, 2); }],
+    ["unknown slot key in items", (g) => { (g.classes[0]!.items as Record<string, unknown>).extra = []; }],
+    ["missing slot in items", (g) => { delete (g.classes[0]!.items as Record<string, unknown>).spec; }],
+    ["missing en translation", (g) => { (g.challenges[0]!.text as Record<string, string>) = { tr: "x" }; }],
+    ["no cursed challenge", (g) => { g.challenges = g.challenges.filter((c) => c.tier !== "cursed"); }],
+    ["no spicy challenge", (g) => { g.challenges = g.challenges.filter((c) => c.tier !== "spicy"); }],
+    ["duplicate item id in slot", (g) => {
+      const gadgets = g.classes[0]!.items.gadget;
+      gadgets[1] = { ...gadgets[1]!, id: gadgets[0]!.id };
+    }],
+  ];
+
+  test.each(broken)("rejects: %s", (_name, mutate) => {
+    const raw = clone();
+    mutate(raw);
+    expect(() => parseGame(raw)).toThrow();
+  });
+
+  test("error message names the path", () => {
+    const raw = clone();
+    raw.classes[2]!.items.gadget = raw.classes[2]!.items.gadget.slice(0, 2);
+    expect(() => parseGame(raw)).toThrow(/heavy.*gadget/);
+  });
+});
