@@ -1,0 +1,28 @@
+import type { tr } from "./tr";
+
+export const en: Record<keyof typeof tr, string> = {
+  title: "Loadout Roulette",
+  tagline: "Hit roll, accept your fate.",
+  game: "Game",
+  teamSize: "Team",
+  synergy: "Synergy team",
+  synergyHint: "Gives players complementary roles",
+  difficulty: "Difficulty",
+  diffChill: "Chill",
+  diffSpicy: "Spicy",
+  diffCursed: "Cursed",
+  diffChillHint: "Loadout only",
+  diffSpicyHint: "+1 challenge",
+  diffCursedHint: "+2 challenges, absurd rules",
+  roll: "Roll",
+  reroll: "Reroll",
+  copyLink: "Copy link",
+  copied: "Copied!",
+  copyFallback: "Couldn't copy, copy the link manually:",
+  player: "Player {n}",
+  role: "Role",
+  challenges: "Challenge",
+  seasonMismatch: "This link is from season {link}, current data is {current}. Results may differ.",
+  noGames: "No game data yet.",
+  language: "Language",
+};
