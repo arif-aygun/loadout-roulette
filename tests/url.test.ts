@@ -8,7 +8,7 @@ const IDS = ["test-game", "other-game"];
 describe("url settings", () => {
   test("round trip", () => {
     const s: RollSettings = {
-      gameId: "other-game", seed: "8f3a2k", size: 4, synergy: true, difficulty: "cursed", rerolls: [0, 3, 0, 1],
+      gameId: "other-game", seed: "8f3a2k", size: 4, synergy: true, difficulty: "cursed", roleFit: "strict", rerolls: [0, 3, 0, 1],
     };
     const parsed = parseSettings(serializeSettings(s, "T1"), IDS);
     expect(parsed.settings).toEqual(s);
@@ -19,7 +19,7 @@ describe("url settings", () => {
   test("spec example", () => {
     const p = parseSettings("?seed=8f3a2k&size=3&synergy=1&diff=spicy&game=test-game&s=S9&r=0.2.0", IDS);
     expect(p.settings).toEqual({
-      gameId: "test-game", seed: "8f3a2k", size: 3, synergy: true, difficulty: "spicy", rerolls: [0, 2, 0],
+      gameId: "test-game", seed: "8f3a2k", size: 3, synergy: true, difficulty: "spicy", roleFit: "balanced", rerolls: [0, 2, 0],
     });
     expect(p.linkSeason).toBe("S9");
   });
@@ -57,9 +57,27 @@ describe("url settings", () => {
 
   test("omits r when all zero and synergy when false", () => {
     const q = serializeSettings(
-      { gameId: "test-game", seed: "abc123", size: 2, synergy: false, difficulty: "chill", rerolls: [0, 0] },
+      { gameId: "test-game", seed: "abc123", size: 2, synergy: false, difficulty: "chill", roleFit: "balanced", rerolls: [0, 0] },
       "T1",
     );
     expect(q).toBe("?seed=abc123&size=2&diff=chill&game=test-game&s=T1");
+  });
+});
+
+describe("role fit in url", () => {
+  test.each([
+    ["?seed=abc123&size=3&synergy=1&fit=strict", "strict"],
+    ["?seed=abc123&size=3&synergy=1&fit=loose", "loose"],
+    ["?seed=abc123&size=3&synergy=1&fit=wild", "balanced"],
+    ["?seed=abc123&size=3&synergy=1", "balanced"],
+  ])("%s → %s", (search, expected) => {
+    expect(parseSettings(search, IDS).settings.roleFit).toBe(expected);
+  });
+
+  test("fit written only when synergy is on and not balanced", () => {
+    const base = { gameId: "test-game", seed: "abc123", size: 3, difficulty: "chill", rerolls: [0, 0, 0] } as const;
+    expect(serializeSettings({ ...base, rerolls: [0, 0, 0], synergy: true, roleFit: "loose" }, "T1")).toContain("fit=loose");
+    expect(serializeSettings({ ...base, rerolls: [0, 0, 0], synergy: true, roleFit: "balanced" }, "T1")).not.toContain("fit=");
+    expect(serializeSettings({ ...base, rerolls: [0, 0, 0], synergy: false, roleFit: "loose" }, "T1")).not.toContain("fit=");
   });
 });

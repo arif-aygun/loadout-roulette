@@ -117,3 +117,13 @@ describe("ui history", () => {
     expect(root.querySelector("[data-season-warning]")).not.toBeNull();
   });
 });
+
+describe("ui role fit", () => {
+  test("role fit buttons appear only with synergy and update url", () => {
+    expect(mount("?seed=abc123&size=3").querySelector("[data-fit]")).toBeNull();
+    const root = mount("?seed=abc123&size=3&synergy=1");
+    root.querySelector<HTMLButtonElement>("[data-fit=loose]")!.click();
+    expect(params().get("fit")).toBe("loose");
+    expect(root.querySelector("[data-fit=loose]")!.classList.contains("on")).toBe(true);
+  });
+});

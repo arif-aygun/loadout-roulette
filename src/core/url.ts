@@ -1,6 +1,6 @@
 import type { RollSettings } from "./roll";
 import { newSeed, SEED_PATTERN } from "./rng";
-import { DIFFICULTIES, type Difficulty } from "./schema";
+import { DEFAULT_ROLE_FIT, DIFFICULTIES, ROLE_FITS, type Difficulty, type RoleFit } from "./schema";
 
 export interface ParsedLink {
   settings: RollSettings;
@@ -40,6 +40,7 @@ export function parseSettings(search: string, gameIds: readonly string[]): Parse
   const size = parseSize(q.get("size"));
   const diff = q.get("diff");
   const game = q.get("game");
+  const fit = q.get("fit");
   return {
     settings: {
       gameId: game !== null && gameIds.includes(game) ? game : (gameIds[0] ?? ""),
@@ -47,6 +48,7 @@ export function parseSettings(search: string, gameIds: readonly string[]): Parse
       size,
       synergy: size > 1 && q.get("synergy") === "1",
       difficulty: DIFFICULTIES.includes(diff as Difficulty) ? (diff as Difficulty) : "chill",
+      roleFit: ROLE_FITS.includes(fit as RoleFit) ? (fit as RoleFit) : DEFAULT_ROLE_FIT,
       rerolls: parseRerolls(q.get("r"), size),
     },
     linkSeason: q.get("s"),
@@ -60,6 +62,7 @@ export function serializeSettings(s: RollSettings, season: string): string {
     ["size", String(s.size)],
   ];
   if (s.synergy) parts.push(["synergy", "1"]);
+  if (s.synergy && s.roleFit !== DEFAULT_ROLE_FIT) parts.push(["fit", s.roleFit]);
   parts.push(["diff", s.difficulty], ["game", s.gameId], ["s", season]);
   if (s.rerolls.some((r) => r > 0)) parts.push(["r", s.rerolls.join(".")]);
   return `?${new URLSearchParams(parts).toString()}`;

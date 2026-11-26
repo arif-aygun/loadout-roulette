@@ -176,6 +176,7 @@ Kurallar:
   3. Her slot için R etiketli öğeler varsa havuz onlarla sınırlanır; yoksa class'ın tüm havuzu kullanılır. Çok adetli slotlarda (gadget ×3) en az biri R etiketli, kalanı tüm havuzdan.
   4. Arayüzde oyuncunun rolü gösterilir.
 - Size=1'de uyumlu kutusu devre dışıdır.
+- **Rol uyumu** (uyumlu modda ayar; URL `fit=strict|loose`, varsayılan `balanced` yazılmaz): her slotun ilk öğesinin rol havuzundan gelme ihtimali Sıkı %100, Dengeli %70, Gevşek %40; kalan durumda tüm havuzdan. "En az bir role uygun öğe" garantisi, rol havuzu olan slotlardan rastgele seçilen bir "çapa" slotla sağlanır. (Kullanıcı kararı, 2026-11-26.)
 
 ### 8.6 Meydan okumalar
 

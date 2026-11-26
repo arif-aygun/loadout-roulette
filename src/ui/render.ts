@@ -1,4 +1,13 @@
-import { DIFFICULTIES, MAX_TEAM, MIN_TEAM, type Game, type Lang, type PlayerLoadout, type RollSettings } from "../core";
+import {
+  DIFFICULTIES,
+  MAX_TEAM,
+  MIN_TEAM,
+  ROLE_FITS,
+  type Game,
+  type Lang,
+  type PlayerLoadout,
+  type RollSettings,
+} from "../core";
 import { LANGS, loc, t, type MessageKey } from "./i18n";
 
 export type CopyState = "idle" | "copied" | "fallback";
@@ -22,6 +31,21 @@ const DIFF_KEYS = {
   spicy: ["diffSpicy", "diffSpicyHint"],
   cursed: ["diffCursed", "diffCursedHint"],
 } as const satisfies Record<string, readonly [MessageKey, MessageKey]>;
+
+const FIT_KEYS = {
+  strict: ["fitStrict", "fitStrictHint"],
+  balanced: ["fitBalanced", "fitBalancedHint"],
+  loose: ["fitLoose", "fitLooseHint"],
+} as const satisfies Record<string, readonly [MessageKey, MessageKey]>;
+
+function renderRoleFit(v: ViewState): string {
+  if (!v.settings.synergy) return "";
+  const buttons = ROLE_FITS.map((f) => {
+    const [label, hint] = FIT_KEYS[f];
+    return `<button type="button" class="diff ${f === v.settings.roleFit ? "on" : ""}" data-fit="${f}" title="${esc(t(v.lang, hint))}">${esc(t(v.lang, label))}</button>`;
+  }).join("");
+  return `<div class="field"><span>${esc(t(v.lang, "roleFit"))}</span><div class="diffs">${buttons}</div></div>`;
+}
 
 function renderHeader(v: ViewState): string {
   const langs = LANGS.map(
@@ -57,6 +81,7 @@ function renderControls(v: ViewState): string {
       <input type="checkbox" data-control="synergy" ${s.synergy ? "checked" : ""} ${s.size === 1 ? "disabled" : ""} />
       <span>${esc(t(v.lang, "synergy"))}</span>
     </label>
+    ${renderRoleFit(v)}
     <div class="field"><span>${esc(t(v.lang, "difficulty"))}</span><div class="diffs">${diffs}</div></div>
     <div class="actions">
       <button type="button" class="roll" data-action="roll">${esc(t(v.lang, "roll"))}</button>

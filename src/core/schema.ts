@@ -4,6 +4,12 @@ export type Lang = "tr" | "en";
 export type Difficulty = "chill" | "spicy" | "cursed";
 export const DIFFICULTIES: readonly Difficulty[] = ["chill", "spicy", "cursed"];
 
+/** How strongly a synergy role steers each slot: probability of drawing from the role pool. */
+export type RoleFit = "strict" | "balanced" | "loose";
+export const ROLE_FITS: readonly RoleFit[] = ["strict", "balanced", "loose"];
+export const ROLE_FIT_CHANCE: Record<RoleFit, number> = { strict: 1, balanced: 0.7, loose: 0.4 };
+export const DEFAULT_ROLE_FIT: RoleFit = "balanced";
+
 const id = z.string().regex(/^[a-z0-9][a-z0-9-]*$/, "id must be lowercase kebab-case");
 const LocalizedTextSchema = z.object({ tr: z.string().min(1), en: z.string().min(1) });
 

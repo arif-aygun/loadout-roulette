@@ -12,6 +12,7 @@ const settings = (over: Partial<RollSettings> = {}): RollSettings => ({
   size: 3,
   synergy: false,
   difficulty: "chill",
+  roleFit: "balanced",
   rerolls: [0, 0, 0],
   ...over,
 });
@@ -108,5 +109,48 @@ describe("rollTeam", () => {
     const snapshot = structuredClone(game);
     rollTeam(game, settings({ synergy: true, difficulty: "cursed" }));
     expect(game).toEqual(snapshot);
+  });
+});
+
+describe("role fit", () => {
+  const roleOf = (classId: string, slotId: string, itemId: string) =>
+    findClass(classId).items[slotId]!.find((i) => i.id === itemId)!.roles;
+  const SEEDS_300 = Array.from({ length: 300 }, (_, i) => `f${String(i).padStart(5, "0")}`);
+
+  /** Share of synergy players whose weapon carries their role, among classes that have such a weapon. */
+  function weaponFitRate(roleFit: RollSettings["roleFit"]): number {
+    let fit = 0;
+    let total = 0;
+    for (const seed of SEEDS_300) {
+      for (const p of rollTeam(game, settings({ seed, synergy: true, roleFit }))) {
+        const pool = findClass(p.classId).items.weapon!.filter((i) => i.roles.includes(p.role!));
+        if (pool.length === 0) continue;
+        total++;
+        if (roleOf(p.classId, "weapon", p.slots.weapon![0]!).includes(p.role!)) fit++;
+      }
+    }
+    return fit / total;
+  }
+
+  test("strict always picks role items when the class has them", () => {
+    expect(weaponFitRate("strict")).toBe(1);
+  });
+
+  test("looser settings mix in off-role weapons", () => {
+    const balanced = weaponFitRate("balanced");
+    const loose = weaponFitRate("loose");
+    expect(balanced).toBeLessThan(1);
+    expect(loose).toBeLessThan(balanced);
+  });
+
+  test("every fit level guarantees at least one role item", () => {
+    for (const roleFit of ["strict", "balanced", "loose"] as const) {
+      for (const seed of SEEDS_300) {
+        for (const p of rollTeam(game, settings({ seed, synergy: true, roleFit }))) {
+          const any = game.slots.some((s) => p.slots[s.id]!.some((id) => roleOf(p.classId, s.id, id).includes(p.role!)));
+          expect(any).toBe(true);
+        }
+      }
+    }
   });
 });

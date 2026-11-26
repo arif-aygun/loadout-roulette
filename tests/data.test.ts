@@ -17,7 +17,7 @@ describe.each(files)("data/games/%s", (file) => {
     for (let i = 0; i < 20; i++) {
       const team = rollTeam(game, {
         gameId: game.id, seed: `d${String(i).padStart(5, "0")}`, size: 5, synergy: true,
-        difficulty: "cursed", rerolls: [0, 0, 0, 0, 0],
+        difficulty: "cursed", roleFit: "loose", rerolls: [0, 0, 0, 0, 0],
       });
       expect(team).toHaveLength(5);
     }

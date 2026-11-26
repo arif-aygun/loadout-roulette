@@ -3,9 +3,11 @@ import {
   newSeed,
   normalizeRerolls,
   parseSettings,
+  ROLE_FITS,
   rollTeam,
   serializeSettings,
   type Difficulty,
+  type RoleFit,
   type Game,
   type Lang,
   type RollSettings,
@@ -108,6 +110,8 @@ export function startApp(root: HTMLElement, games: readonly Game[], win: Window)
       void copyLink();
     } else if (el.dataset.diff && DIFFICULTIES.includes(el.dataset.diff as Difficulty)) {
       update({ difficulty: el.dataset.diff as Difficulty }, "replace");
+    } else if (el.dataset.fit && ROLE_FITS.includes(el.dataset.fit as RoleFit)) {
+      update({ roleFit: el.dataset.fit as RoleFit }, "replace");
     } else if (el.dataset.lang === "tr" || el.dataset.lang === "en") {
       state = { ...state, lang: el.dataset.lang };
       saveLang(storage, state.lang);
