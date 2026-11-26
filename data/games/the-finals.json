@@ -219,7 +219,8 @@
             "roles": [
               "flanker"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/f/fc/Breach_Charge_Rank_1.png/160px-Breach_Charge_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/f/fc/Breach_Charge_Rank_1.png/160px-Breach_Charge_Rank_1.png.webp",
+            "icon": "utility"
           },
           {
             "id": "gateway",
@@ -227,7 +228,8 @@
             "roles": [
               "flanker"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/c/c4/Gateway_Rank_1.png/160px-Gateway_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/c/c4/Gateway_Rank_1.png/160px-Gateway_Rank_1.png.webp",
+            "icon": "utility"
           },
           {
             "id": "glitch-grenade",
@@ -235,7 +237,8 @@
             "roles": [
               "flanker"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/b/b5/Glitch_Grenade_Rank_1.png/160px-Glitch_Grenade_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/b/b5/Glitch_Grenade_Rank_1.png/160px-Glitch_Grenade_Rank_1.png.webp",
+            "icon": "offensive"
           },
           {
             "id": "gravity-vortex",
@@ -243,7 +246,8 @@
             "roles": [
               "frontline"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/d/d6/Gravity_Vortex_Rank_1.png/160px-Gravity_Vortex_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/d/d6/Gravity_Vortex_Rank_1.png/160px-Gravity_Vortex_Rank_1.png.webp",
+            "icon": "utility"
           },
           {
             "id": "h-plus-infuser",
@@ -251,7 +255,8 @@
             "roles": [
               "support"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/a/ad/HPlus_Infuser_Rank_1.png/160px-HPlus_Infuser_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/a/ad/HPlus_Infuser_Rank_1.png/160px-HPlus_Infuser_Rank_1.png.webp",
+            "icon": "utility"
           },
           {
             "id": "mimic-device",
@@ -259,7 +264,8 @@
             "roles": [
               "flanker"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/7/7e/Mimic_Device_Rank_1.png/160px-Mimic_Device_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/7/7e/Mimic_Device_Rank_1.png/160px-Mimic_Device_Rank_1.png.webp",
+            "icon": "utility"
           },
           {
             "id": "nullifier",
@@ -267,7 +273,8 @@
             "roles": [
               "flanker"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/9/96/Nullifier_Rank_1.png/160px-Nullifier_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/9/96/Nullifier_Rank_1.png/160px-Nullifier_Rank_1.png.webp",
+            "icon": "utility"
           },
           {
             "id": "thermal-bore",
@@ -275,7 +282,8 @@
             "roles": [
               "sniper"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/d/dd/Thermal_Bore_Rank_1.png/160px-Thermal_Bore_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/d/dd/Thermal_Bore_Rank_1.png/160px-Thermal_Bore_Rank_1.png.webp",
+            "icon": "utility"
           },
           {
             "id": "tracking-dart",
@@ -283,7 +291,8 @@
             "roles": [
               "sniper"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/c/c9/Tracking_Dart_Rank_1.png/160px-Tracking_Dart_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/c/c9/Tracking_Dart_Rank_1.png/160px-Tracking_Dart_Rank_1.png.webp",
+            "icon": "utility"
           },
           {
             "id": "translocator",
@@ -291,7 +300,8 @@
             "roles": [
               "flanker"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/0/01/Translocator_Rank_1.png/160px-Translocator_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/0/01/Translocator_Rank_1.png/160px-Translocator_Rank_1.png.webp",
+            "icon": "utility"
           },
           {
             "id": "vanishing-bomb",
@@ -299,7 +309,8 @@
             "roles": [
               "flanker"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/5/54/Vanishing_Bomb_Rank_1.png/160px-Vanishing_Bomb_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/5/54/Vanishing_Bomb_Rank_1.png/160px-Vanishing_Bomb_Rank_1.png.webp",
+            "icon": "utility"
           },
           {
             "id": "sonar-grenade",
@@ -307,7 +318,8 @@
             "roles": [
               "sniper"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/c/ca/Sonar_Grenade_Rank_1.png/160px-Sonar_Grenade_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/c/ca/Sonar_Grenade_Rank_1.png/160px-Sonar_Grenade_Rank_1.png.webp",
+            "icon": "utility"
           },
           {
             "id": "frag-grenade",
@@ -315,7 +327,8 @@
             "roles": [
               "frontline"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/7/78/Frag_Grenade_Rank_1.png/160px-Frag_Grenade_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/7/78/Frag_Grenade_Rank_1.png/160px-Frag_Grenade_Rank_1.png.webp",
+            "icon": "offensive"
           },
           {
             "id": "goo-grenade",
@@ -323,7 +336,8 @@
             "roles": [
               "support"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/9/93/Goo_Grenade_Rank_1.png/160px-Goo_Grenade_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/9/93/Goo_Grenade_Rank_1.png/160px-Goo_Grenade_Rank_1.png.webp",
+            "icon": "defensive"
           },
           {
             "id": "pyro-grenade",
@@ -331,7 +345,8 @@
             "roles": [
               "frontline"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/d/dc/Pyro_Grenade_Rank_1.png/160px-Pyro_Grenade_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/d/dc/Pyro_Grenade_Rank_1.png/160px-Pyro_Grenade_Rank_1.png.webp",
+            "icon": "offensive"
           },
           {
             "id": "smoke-grenade",
@@ -339,7 +354,8 @@
             "roles": [
               "support"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/e/ee/Smoke_Grenade_Rank_1.png/160px-Smoke_Grenade_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/e/ee/Smoke_Grenade_Rank_1.png/160px-Smoke_Grenade_Rank_1.png.webp",
+            "icon": "defensive"
           },
           {
             "id": "flashbang",
@@ -347,7 +363,8 @@
             "roles": [
               "flanker"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/6/6e/Flashbang_Rank_1.png/160px-Flashbang_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/6/6e/Flashbang_Rank_1.png/160px-Flashbang_Rank_1.png.webp",
+            "icon": "offensive"
           },
           {
             "id": "gas-grenade",
@@ -355,7 +372,8 @@
             "roles": [
               "frontline"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/a/a4/Gas_Grenade_Rank_1.png/160px-Gas_Grenade_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/a/a4/Gas_Grenade_Rank_1.png/160px-Gas_Grenade_Rank_1.png.webp",
+            "icon": "offensive"
           }
         ]
       }
@@ -512,7 +530,8 @@
             "roles": [
               "support"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/0/03/APS_Turret_Rank_1.png/160px-APS_Turret_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/0/03/APS_Turret_Rank_1.png/160px-APS_Turret_Rank_1.png.webp",
+            "icon": "defensive"
           },
           {
             "id": "breach-drill",
@@ -520,7 +539,8 @@
             "roles": [
               "frontline"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/8/8d/Breach_Drill_Rank_1.png/160px-Breach_Drill_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/8/8d/Breach_Drill_Rank_1.png/160px-Breach_Drill_Rank_1.png.webp",
+            "icon": "utility"
           },
           {
             "id": "data-reshaper",
@@ -528,7 +548,8 @@
             "roles": [
               "support"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/e/ea/Data_Reshaper_Rank_1.png/160px-Data_Reshaper_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/e/ea/Data_Reshaper_Rank_1.png/160px-Data_Reshaper_Rank_1.png.webp",
+            "icon": "utility"
           },
           {
             "id": "defibrillator",
@@ -536,7 +557,8 @@
             "roles": [
               "support"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/e/e7/Defibrillator_Rank_1.png/160px-Defibrillator_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/e/e7/Defibrillator_Rank_1.png/160px-Defibrillator_Rank_1.png.webp",
+            "icon": "utility"
           },
           {
             "id": "explosive-mine",
@@ -544,7 +566,8 @@
             "roles": [
               "frontline"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/2/24/Explosive_Mine_Rank_1.png/160px-Explosive_Mine_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/2/24/Explosive_Mine_Rank_1.png/160px-Explosive_Mine_Rank_1.png.webp",
+            "icon": "defensive"
           },
           {
             "id": "gas-mine",
@@ -552,7 +575,8 @@
             "roles": [
               "frontline"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/0/03/Gas_Mine_Rank_1.png/160px-Gas_Mine_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/0/03/Gas_Mine_Rank_1.png/160px-Gas_Mine_Rank_1.png.webp",
+            "icon": "defensive"
           },
           {
             "id": "glitch-trap",
@@ -560,7 +584,8 @@
             "roles": [
               "support"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/7/7d/Glitch_Trap_Rank_1.png/160px-Glitch_Trap_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/7/7d/Glitch_Trap_Rank_1.png/160px-Glitch_Trap_Rank_1.png.webp",
+            "icon": "defensive"
           },
           {
             "id": "hover-pad",
@@ -568,7 +593,8 @@
             "roles": [
               "sniper"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/7/76/Hover_Pad_Rank_1.png/160px-Hover_Pad_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/7/76/Hover_Pad_Rank_1.png/160px-Hover_Pad_Rank_1.png.webp",
+            "icon": "utility"
           },
           {
             "id": "jump-pad",
@@ -576,7 +602,8 @@
             "roles": [
               "support"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/e/ef/Jump_Pad_Rank_1.png/160px-Jump_Pad_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/e/ef/Jump_Pad_Rank_1.png/160px-Jump_Pad_Rank_1.png.webp",
+            "icon": "utility"
           },
           {
             "id": "zipline",
@@ -584,7 +611,8 @@
             "roles": [
               "support"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/4/49/Zipline_Rank_1.png/160px-Zipline_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/4/49/Zipline_Rank_1.png/160px-Zipline_Rank_1.png.webp",
+            "icon": "utility"
           },
           {
             "id": "sonar-grenade",
@@ -592,7 +620,8 @@
             "roles": [
               "sniper"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/c/ca/Sonar_Grenade_Rank_1.png/160px-Sonar_Grenade_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/c/ca/Sonar_Grenade_Rank_1.png/160px-Sonar_Grenade_Rank_1.png.webp",
+            "icon": "utility"
           },
           {
             "id": "proximity-sensor",
@@ -600,7 +629,8 @@
             "roles": [
               "sniper"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/c/c9/Proximity_Sensor_Rank_1.png/160px-Proximity_Sensor_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/c/c9/Proximity_Sensor_Rank_1.png/160px-Proximity_Sensor_Rank_1.png.webp",
+            "icon": "utility"
           },
           {
             "id": "frag-grenade",
@@ -608,7 +638,8 @@
             "roles": [
               "frontline"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/7/78/Frag_Grenade_Rank_1.png/160px-Frag_Grenade_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/7/78/Frag_Grenade_Rank_1.png/160px-Frag_Grenade_Rank_1.png.webp",
+            "icon": "offensive"
           },
           {
             "id": "goo-grenade",
@@ -616,7 +647,8 @@
             "roles": [
               "support"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/9/93/Goo_Grenade_Rank_1.png/160px-Goo_Grenade_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/9/93/Goo_Grenade_Rank_1.png/160px-Goo_Grenade_Rank_1.png.webp",
+            "icon": "defensive"
           },
           {
             "id": "pyro-grenade",
@@ -624,7 +656,8 @@
             "roles": [
               "frontline"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/d/dc/Pyro_Grenade_Rank_1.png/160px-Pyro_Grenade_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/d/dc/Pyro_Grenade_Rank_1.png/160px-Pyro_Grenade_Rank_1.png.webp",
+            "icon": "offensive"
           },
           {
             "id": "smoke-grenade",
@@ -632,7 +665,8 @@
             "roles": [
               "support"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/e/ee/Smoke_Grenade_Rank_1.png/160px-Smoke_Grenade_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/e/ee/Smoke_Grenade_Rank_1.png/160px-Smoke_Grenade_Rank_1.png.webp",
+            "icon": "defensive"
           },
           {
             "id": "flashbang",
@@ -640,7 +674,8 @@
             "roles": [
               "flanker"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/6/6e/Flashbang_Rank_1.png/160px-Flashbang_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/6/6e/Flashbang_Rank_1.png/160px-Flashbang_Rank_1.png.webp",
+            "icon": "offensive"
           },
           {
             "id": "gas-grenade",
@@ -648,7 +683,8 @@
             "roles": [
               "frontline"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/a/a4/Gas_Grenade_Rank_1.png/160px-Gas_Grenade_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/a/a4/Gas_Grenade_Rank_1.png/160px-Gas_Grenade_Rank_1.png.webp",
+            "icon": "offensive"
           }
         ]
       }
@@ -797,7 +833,8 @@
             "roles": [
               "support"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/4/42/Anti-Gravity_Cube_Rank_1.png/160px-Anti-Gravity_Cube_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/4/42/Anti-Gravity_Cube_Rank_1.png/160px-Anti-Gravity_Cube_Rank_1.png.webp",
+            "icon": "utility"
           },
           {
             "id": "barricade",
@@ -805,7 +842,8 @@
             "roles": [
               "support"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/b/be/Barricade_Rank_1.png/160px-Barricade_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/b/be/Barricade_Rank_1.png/160px-Barricade_Rank_1.png.webp",
+            "icon": "defensive"
           },
           {
             "id": "c4",
@@ -813,7 +851,8 @@
             "roles": [
               "frontline"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/a/a3/C4_Rank_1.png/160px-C4_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/a/a3/C4_Rank_1.png/160px-C4_Rank_1.png.webp",
+            "icon": "offensive"
           },
           {
             "id": "dome-shield",
@@ -822,7 +861,8 @@
               "support",
               "frontline"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/c/cd/Dome_Shield_Rank_1.png/160px-Dome_Shield_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/c/cd/Dome_Shield_Rank_1.png/160px-Dome_Shield_Rank_1.png.webp",
+            "icon": "defensive"
           },
           {
             "id": "explosive-mine",
@@ -830,7 +870,8 @@
             "roles": [
               "frontline"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/2/24/Explosive_Mine_Rank_1.png/160px-Explosive_Mine_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/2/24/Explosive_Mine_Rank_1.png/160px-Explosive_Mine_Rank_1.png.webp",
+            "icon": "defensive"
           },
           {
             "id": "healing-emitter",
@@ -838,7 +879,8 @@
             "roles": [
               "support"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/9/9b/Healing_Emitter_Rank_1.png/160px-Healing_Emitter_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/9/9b/Healing_Emitter_Rank_1.png/160px-Healing_Emitter_Rank_1.png.webp",
+            "icon": "utility"
           },
           {
             "id": "lockbolt",
@@ -846,7 +888,8 @@
             "roles": [
               "frontline"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/d/d3/Lockbolt_Rank_1.png/160px-Lockbolt_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/d/d3/Lockbolt_Rank_1.png/160px-Lockbolt_Rank_1.png.webp",
+            "icon": "utility"
           },
           {
             "id": "pyro-mine",
@@ -854,7 +897,8 @@
             "roles": [
               "frontline"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/2/23/Pyro_Mine_Rank_1.png/160px-Pyro_Mine_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/2/23/Pyro_Mine_Rank_1.png/160px-Pyro_Mine_Rank_1.png.webp",
+            "icon": "defensive"
           },
           {
             "id": "rpg-7",
@@ -862,7 +906,8 @@
             "roles": [
               "frontline"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/7/7a/RPG-7_Rank_1.png/160px-RPG-7_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/7/7a/RPG-7_Rank_1.png/160px-RPG-7_Rank_1.png.webp",
+            "icon": "offensive"
           },
           {
             "id": "proximity-sensor",
@@ -870,7 +915,8 @@
             "roles": [
               "sniper"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/c/c9/Proximity_Sensor_Rank_1.png/160px-Proximity_Sensor_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/c/c9/Proximity_Sensor_Rank_1.png/160px-Proximity_Sensor_Rank_1.png.webp",
+            "icon": "utility"
           },
           {
             "id": "frag-grenade",
@@ -878,7 +924,8 @@
             "roles": [
               "frontline"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/7/78/Frag_Grenade_Rank_1.png/160px-Frag_Grenade_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/7/78/Frag_Grenade_Rank_1.png/160px-Frag_Grenade_Rank_1.png.webp",
+            "icon": "offensive"
           },
           {
             "id": "goo-grenade",
@@ -886,7 +933,8 @@
             "roles": [
               "support"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/9/93/Goo_Grenade_Rank_1.png/160px-Goo_Grenade_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/9/93/Goo_Grenade_Rank_1.png/160px-Goo_Grenade_Rank_1.png.webp",
+            "icon": "defensive"
           },
           {
             "id": "pyro-grenade",
@@ -894,7 +942,8 @@
             "roles": [
               "frontline"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/d/dc/Pyro_Grenade_Rank_1.png/160px-Pyro_Grenade_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/d/dc/Pyro_Grenade_Rank_1.png/160px-Pyro_Grenade_Rank_1.png.webp",
+            "icon": "offensive"
           },
           {
             "id": "smoke-grenade",
@@ -902,7 +951,8 @@
             "roles": [
               "support"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/e/ee/Smoke_Grenade_Rank_1.png/160px-Smoke_Grenade_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/e/ee/Smoke_Grenade_Rank_1.png/160px-Smoke_Grenade_Rank_1.png.webp",
+            "icon": "defensive"
           },
           {
             "id": "flashbang",
@@ -910,7 +960,8 @@
             "roles": [
               "flanker"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/6/6e/Flashbang_Rank_1.png/160px-Flashbang_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/6/6e/Flashbang_Rank_1.png/160px-Flashbang_Rank_1.png.webp",
+            "icon": "offensive"
           },
           {
             "id": "gas-grenade",
@@ -918,7 +969,8 @@
             "roles": [
               "frontline"
             ],
-            "image": "https://www.thefinals.wiki/w/images/thumb/a/a4/Gas_Grenade_Rank_1.png/160px-Gas_Grenade_Rank_1.png.webp"
+            "image": "https://www.thefinals.wiki/w/images/thumb/a/a4/Gas_Grenade_Rank_1.png/160px-Gas_Grenade_Rank_1.png.webp",
+            "icon": "offensive"
           }
         ]
       }

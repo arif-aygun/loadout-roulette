@@ -219,3 +219,14 @@ describe("ui slot badges", () => {
     expect(card.querySelector(".tile-badge")!.getAttribute("aria-hidden")).toBe("true");
   });
 });
+
+describe("ui item badges", () => {
+  test("an item's own icon overrides its slot icon", () => {
+    const g = structuredClone(fixture) as typeof fixture;
+    (g.slots[2] as Record<string, unknown>).icon = "gadget";
+    g.classes.forEach((c) => c.items.gadget.forEach((i) => { (i as Record<string, unknown>).icon = "defensive"; }));
+    const root = mount("?seed=abc123", [parseGame(g)]);
+    const icons = [...cards(root)[0]!.querySelectorAll("[data-slot=gadget] .tile-badge")].map((b) => b.getAttribute("data-icon"));
+    expect(icons).toEqual(["defensive", "defensive", "defensive"]);
+  });
+});

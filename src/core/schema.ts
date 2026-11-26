@@ -10,7 +10,8 @@ export const ROLE_FITS: readonly RoleFit[] = ["strict", "balanced", "loose"];
 export const ROLE_FIT_CHANCE: Record<RoleFit, number> = { strict: 1, balanced: 0.7, loose: 0.4 };
 export const DEFAULT_ROLE_FIT: RoleFit = "balanced";
 
-export const SLOT_ICONS = ["weapon", "specialization", "gadget"] as const;
+/** Built-in badge glyphs: slot-level defaults plus item categories. */
+export const SLOT_ICONS = ["weapon", "specialization", "gadget", "offensive", "defensive", "utility"] as const;
 export type SlotIcon = (typeof SLOT_ICONS)[number];
 
 const id = z.string().regex(/^[a-z0-9][a-z0-9-]*$/, "id must be lowercase kebab-case");
@@ -26,6 +27,8 @@ const ItemSchema = z.object({
     .string()
     .regex(/^https:\/\/[^\s"'<>]+$/, "image must be an https URL")
     .optional(),
+  /** Badge glyph for this item; falls back to its slot's icon. */
+  icon: z.enum(SLOT_ICONS).optional(),
 });
 
 const BaseGameSchema = z.object({

@@ -100,3 +100,19 @@ describe("slot icon", () => {
     expect(() => parseGame(withIcon("<svg>"))).toThrow();
   });
 });
+
+describe("item icon", () => {
+  const withItemIcon = (icon: unknown) => {
+    const raw = clone();
+    (raw.classes[0]!.items.gadget[0] as Record<string, unknown>).icon = icon;
+    return raw;
+  };
+
+  test.each(["offensive", "defensive", "utility"])("accepts category icon %s", (icon) => {
+    expect(parseGame(withItemIcon(icon)).classes[0]!.items.gadget![0]!.icon).toBe(icon);
+  });
+
+  test("rejects unknown item icon", () => {
+    expect(() => parseGame(withItemIcon("bomb"))).toThrow();
+  });
+});

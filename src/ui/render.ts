@@ -9,6 +9,7 @@ import {
   type PlayerLoadout,
   type RollSettings,
   type Slot,
+  type SlotIcon,
 } from "../core";
 import { LANGS, loc, t, type MessageKey } from "./i18n";
 import { slotIconSvg } from "./icons";
@@ -120,12 +121,16 @@ function renderActions(v: ViewState): string {
   </div>`;
 }
 
+function badge(icon: SlotIcon | undefined): string {
+  return icon ? `<span class="tile-badge" data-icon="${icon}" aria-hidden="true">${slotIconSvg(icon)}</span>` : "";
+}
+
 function renderTile(v: ViewState, slot: Slot, item: Item, order: number): string {
   const img = item.image
     ? `<img src="${esc(item.image)}" alt="" width="160" height="160" loading="lazy" decoding="async" referrerpolicy="no-referrer" />`
     : "";
   return `<li class="tile tile-${esc(slot.id)}${item.image ? "" : " no-img"}" data-item="${esc(item.id)}" data-slot="${esc(slot.id)}" style="--d:${order}" title="${esc(loc(v.lang, slot.name))}">
-    <div class="tile-art">${img}${slot.icon ? `<span class="tile-badge" data-icon="${slot.icon}" aria-hidden="true">${slotIconSvg(slot.icon)}</span>` : ""}</div>
+    <div class="tile-art">${img}${badge(item.icon ?? slot.icon)}</div>
     <span class="tile-name" lang="en">${esc(item.name)}</span>
   </li>`;
 }
